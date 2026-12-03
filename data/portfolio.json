@@ -2,6 +2,76 @@
   "note": "Fun projects shown to classes. Each entry renders as a card on /projects/. Keep image paths under assets/portfolio/.",
   "projects": [
     {
+      "id": "fog-line",
+      "title": "The Fog Line",
+      "kind": "Teaching simulation",
+      "date": "December 2026",
+      "tools": "Python and FastAPI on Vercel, plain HTML and JavaScript, Supabase, Claude, ElevenLabs, OpenAI image generation, GitHub Actions, Claude Code",
+      "image": "assets/portfolio/fog-line.jpg",
+      "image_alt": "The Fog Line title screen: a white robotaxi on a foggy Pittsburgh bridge at dusk, beside the title, the tagline about deciding how cautious your cars should be when they can't see, and an invite-only class code box",
+      "image_width": 1200,
+      "image_height": 900,
+      "summary": "A 40-minute strategy game built on my Tesla vs. Waymo teaching case. Students take over a Pittsburgh robotaxi company whose camera-only cars struggle in fog, and decide how cautious the cars should be when they can't tell a person from steam. The city renews the permit only if a remote operator double-checks 95% of the sightings that turn out to be real people. The numbers students need are held by five colleagues, each played by Claude with their own ElevenLabs voice, who share a private fact only when the student explains what they are trying to decide. After four quarters the city audits what really happened, and an AI board asks the student to defend the year. I built it with Claude Code as my final project for 15-114.",
+      "decisions": [
+        "Every number comes from one small model of a detector. The briefing, the forecasts, the student's notes, the quarter results and the instructor's charts all read that model, so nothing a character says can contradict what the game later does.",
+        "The first playtest was a wall of forms, and I called it AI slop. The rebuild added people to interview, a narrated introduction with captions, a practice round where a mentor talks you through one foggy night, and notes that sit beside each conversation and draw conclusions only from facts you have found.",
+        "Incident reports are free, but only about 1 in 250 missed sightings ever shows up in one. A student who measures that way can feel safe all year and still lose the permit at the audit. Replay review costs $80,000 a quarter and shows the true rate.",
+        "It is invite-only. Students sign in with class codes, so their names never reach the AI, and a daily spending cap switches the characters to scripted replies if a class runs hot. Every change went through a pull request, every prompt is in a log, and GitHub Actions plays 20 full games on each push to check that every results screen adds up."
+      ],
+      "links": [
+        {
+          "label": "Play it (class code needed)",
+          "href": "https://case-simulations.vercel.app"
+        },
+        {
+          "label": "Request an invitation",
+          "href": "https://case-simulations.vercel.app/request.html"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "assets/portfolio/fog-line/intro.webp",
+          "thumb": "assets/portfolio/fog-line/intro-t.webp",
+          "thumb_width": 480,
+          "thumb_height": 320,
+          "caption": "Ingrid explains the job",
+          "alt": "Ingrid Larsen, the board chair, beside a photo of the company's boardroom, with her narration captioned below and chips for each part of the introduction"
+        },
+        {
+          "src": "assets/portfolio/fog-line/interview.webp",
+          "thumb": "assets/portfolio/fog-line/interview-t.webp",
+          "thumb_width": 480,
+          "thumb_height": 320,
+          "caption": "an interview, with the notes beside it",
+          "alt": "An interview with Dana Osei, head of perception, next to the What I know notes, where the fact she refers to is highlighted"
+        },
+        {
+          "src": "assets/portfolio/fog-line/decision.webp",
+          "thumb": "assets/portfolio/fog-line/decision-t.webp",
+          "thumb_width": 480,
+          "thumb_height": 320,
+          "caption": "planning a quarter",
+          "alt": "The quarter decision screen: a slider for how cautious the cars are over two score distributions, a forecast of recall and checks per night, and the student's notes"
+        },
+        {
+          "src": "assets/portfolio/fog-line/debrief.webp",
+          "thumb": "assets/portfolio/fog-line/debrief-t.webp",
+          "thumb_width": 480,
+          "thumb_height": 320,
+          "caption": "the city's audit and the board",
+          "alt": "The permit audit, renewed for all weather, with each quarter's measured and true check rate, beside the board's debrief questions"
+        },
+        {
+          "src": "assets/portfolio/fog-line/analytics.webp",
+          "thumb": "assets/portfolio/fog-line/analytics-t.webp",
+          "thumb_width": 480,
+          "thumb_height": 320,
+          "caption": "instructor charts (sample data)",
+          "alt": "Instructor charts of learning gains by section and by objective, drawn from simulated sample students, not a real class"
+        }
+      ]
+    },
+    {
       "id": "places-please",
       "title": "Places, Please",
       "kind": "iPhone app",
