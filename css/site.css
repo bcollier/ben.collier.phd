@@ -1090,6 +1090,10 @@ html:not(.nb) .art-print .back { display: none; }
 .earlier-list li:last-child { border-bottom: 2px dashed rgba(29,38,51,.16); }
 .earlier-list span { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--red); padding-top: 3px; }
 .earlier-list em { color: var(--ink-2); }
+.paper-list { margin-top: 22px; }
+.paper-list .paper-cite { margin: 0; }
+.paper-list .paper-links { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+@media (max-width: 640px) { .paper-list li { grid-template-columns: 1fr; } }
 
 /* ---------- Consulting ---------- */
 .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin: 40px 0 10px; align-items: start; }

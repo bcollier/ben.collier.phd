@@ -476,6 +476,7 @@ NAV = [
     ("courses/", "courses", "courses", "#f6c453"),
     ("projects/", "coding with AI", "projects", "#9ccbea"),
     ("advising/", "advising", "advising", "#a9d8a1"),
+    ("research/", "research", "research", "#b3bff0"),
     ("consult/", "consulting", "consult", "#f3a391"),
     ("cv/", "cv", "cv", "#cdb8e8"),
     ("talks/", "talks", "talks", "#8ed3c7"),
@@ -2558,6 +2559,113 @@ def talk_card(when: str, event: str, where: str, fmt: str, rot: float = 2) -> st
             f'<span class="tape tc"></span>{rows}</aside>')
 
 
+def paper_list(rows) -> str:
+    """Citations as a dated list. Each row: (when, citation html, [(label, href), ...])."""
+    items = []
+    for when, cite, links in rows:
+        go = " ".join(f'<a class="go" href="{href}">{label}</a>' for label, href in links)
+        go = f'<p class="paper-links">{go}</p>' if go else ""
+        items.append(f'      <li><span>{when}</span><div><p class="paper-cite">{cite}</p>{go}</div></li>')
+    return '    <ul class="earlier-list paper-list">\n' + "\n".join(items) + "\n    </ul>"
+
+
+def build_research():
+    body = page_head("Research", "Research",
+                     "What I have studied: how leaders emerge in online communities with no formal hierarchy, "
+                     "why so few women edit Wikipedia, how reputation works in peer-to-peer lending, analytics for "
+                     "healthcare supply chains, and now whether AI built by instructors helps students learn.")
+    body += sec(1, "res-ai-rct", "Under review at <em>Nature</em> &middot; preprint, November 2026",
+                "AI designed by instructors, tested in a randomized trial", f"""    <div class="prose">
+      <p>Recent studies found that students given a generic chatbot, or an AI tool designed centrally, learned less. This trial asked a different question: what happens when instructors design the AI for their own courses? It is a pre-registered randomized controlled trial with about 7,200 students at 19 universities over three semesters. The instructor-designed tools improved learning, measured by proctored, in-person exams that AI could not help with. Engagement, measured by course activity, and satisfaction, measured by course evaluations, did not change.</p>
+      <p>I am one of the faculty who took part in the trial and a coauthor on the paper.</p>
+    </div>
+{paper_list([
+    ("2026", "Li, J., Bray, R., Martin, S., Van den Steen, N., Wu, A., and 47 coauthors, including Collier, B. "
+             "Instructor-designed AI improves learning in a randomized trial across 19 universities. "
+             "<em>Under review at Nature.</em> arXiv:2611.19099.",
+     [("Preprint on arXiv", "https://arxiv.org/abs/2611.19099"), ("PDF", "https://arxiv.org/pdf/2611.19099")]),
+])}""")
+    body += sec(2, "res-wikipedia-gender", "2012 and 2016 &middot; with Julia Bear",
+                "Why so few women edit Wikipedia", f"""    <div class="prose">
+      <p>When we started, fewer than 15% of Wikipedia's contributors were women. Julia Bear and I drew on an international survey of 176,192 Wikipedia readers, contributors and former contributors to test three explanations from research on gender: the high level of conflict in discussions, dislike of critical environments, and lower confidence about editing other people's work.</p>
+      <p>The follow-up paper looked closely at 1,598 occasional contributors in the United States. Women reported less confidence in their expertise, more discomfort with editing others' work, and more negative reactions to critical feedback. Harvard Business Review featured the work in 2016.</p>
+    </div>
+{paper_list([
+    ("2016", "Bear, J. B., &amp; Collier, B. Where are the Women in Wikipedia? Understanding the Different Psychological "
+             "Experiences of Men and Women in Wikipedia. <em>Sex Roles</em>, 74(5&ndash;6), 254&ndash;265.",
+     [("Sex Roles", "https://doi.org/10.1007/s11199-015-0573-y"),
+      ("Harvard Business Review feature", "https://hbr.org/2016/06/why-do-so-few-women-edit-wikipedia")]),
+    ("2012", "Collier, B., &amp; Bear, J. Conflict, Confidence, or Criticism: An Empirical Examination of the Gender Gap "
+             "in Wikipedia Contributors. <em>ACM Conference on Computer-Supported Cooperative Work (CSCW)</em>, "
+             "Seattle, 383&ndash;392.",
+     [("ACM Digital Library", "https://doi.org/10.1145/2145204.2145265")]),
+])}""")
+    body += sec(3, "res-leadership", "2008 to 2012 &middot; my dissertation, with Robert Kraut, Moira Burke and Niki Kittur",
+                "How leaders emerge in communities without bosses", f"""    <div class="prose">
+      <p>My dissertation asked how leaders develop in organizations with no formal hierarchy. Wikipedia looks flat, but a small core of contributors does a large share of the writing and the coordination. We started with how Wikipedia promotes editors to administrator: across 1,502 promotion decisions, the community weighed both past achievement and signs of how a candidate would do the job. Later papers measured what these leaders actually do, and traced the social network processes through which leaders emerge from the crowd.</p>
+    </div>
+{paper_list([
+    ("2012", "Collier, B. <em>Leadership Development in Core-Periphery Organizations</em>. Doctoral dissertation, "
+             "Tepper School of Business, Carnegie Mellon University.",
+     [("PDF", "../assets/research/collier-2012-dissertation-leadership-core-periphery.pdf")]),
+    ("2012", "Collier, B., &amp; Kraut, R. Leading the Collective: Social Capital and the Development of Leaders in "
+             "Core-Periphery Organizations. <em>Collective Intelligence</em>, Cambridge, MA.",
+     [("arXiv", "https://arxiv.org/abs/1204.3682")]),
+    ("2010", "Collier, B., Burke, M., Kittur, A., &amp; Kraut, R. Promoting Good Management: Governance, Promotion, "
+             "and Leadership in Open Collaboration Communities. <em>International Conference on Information Systems "
+             "(ICIS)</em>, St. Louis.",
+     [("AIS eLibrary", "https://aisel.aisnet.org/icis2010_submissions/220")]),
+    ("2008", "Collier, B., Burke, M., Kittur, A., &amp; Kraut, R. Retrospective versus Prospective Evidence for "
+             "Promotion: The Case of Wikipedia. <em>Academy of Management Annual Meeting</em>, Anaheim.",
+     [("PDF", "../assets/research/collier-burke-kittur-kraut-2008-promotion-in-wikipedia.pdf")]),
+])}""")
+    body += sec(4, "res-p2p", "2010 &middot; with Robert Hampshire",
+                "Reputation in peer-to-peer lending", f"""    <div class="prose">
+      <p>Prosper.com, an early peer-to-peer lending market, let communities of users choose their own members, taking over the screening a bank would normally do. Tying each borrower's reputation to the reputation of a community gives members a reason to pick strong borrowers. Robert Hampshire and I used principal-agent theory and multilevel models to examine which signals build that community reputation.</p>
+    </div>
+{paper_list([
+    ("2010", "Collier, B., &amp; Hampshire, R. Sending Mixed Signals: Multilevel Reputation Effects in Peer-to-Peer "
+             "Lending Markets. <em>ACM Conference on Computer-Supported Cooperative Work (CSCW)</em>, Savannah, "
+             "197&ndash;206.",
+     [("ACM Digital Library", "https://doi.org/10.1145/1718918.1718955")]),
+])}""")
+    body += sec(5, "res-negotiation", "2014 &middot; International Association for Conflict Management",
+                "Gender and negotiation in leadership roles", f"""    <div class="prose">
+      <p>Earlier research shows that women can avoid backlash for negotiating when they negotiate on someone else's behalf, or in a stereotypically feminine context. We asked whether those effects carry over to women in leadership positions, where the role itself runs against the gender stereotype.</p>
+    </div>
+{paper_list([
+    ("2014", "Turan, N., &amp; Collier, B. Gender and Negotiation in Leadership Roles: Extending Advocacy Effects to "
+             "Women in Leadership Positions. <em>Annual Meeting of the International Association for Conflict "
+             "Management</em>, Leiden, Netherlands.",
+     [("PDF", "../assets/research/turan-collier-2014-gender-negotiation-leadership.pdf")]),
+])}""")
+    body += sec(6, "res-supply-chain", "2017 and 2018 &middot; Pensiamo",
+                "Analytics for healthcare supply chains", f"""    <div class="prose">
+      <p>At Pensiamo I worked as a data scientist, and later as senior director of data science, on supply chain decisions for hospitals. Two articles for <em>Supply Chain Strategies &amp; Solutions</em>, the magazine of the Association for Healthcare Resource &amp; Materials Management (AHRMM), describe the approach: combine structured purchasing data with unstructured text, such as clinical notes and product descriptions, and link those data to support population health management.</p>
+    </div>
+{paper_list([
+    ("2018", "Kurta, M., Lang, M. B., Collier, B., &amp; Mullins, S. Linking Data Leads to Cost-Effective Supply "
+             "Chain Decisions in Population Health Management. <em>Supply Chain Strategies &amp; Solutions</em>, "
+             "March/April 2018.",
+     [("AHRMM, members only", "https://www.ahrmm.org/resource-repository-ahrmm/linking-data-leads-to-cost-effective-supply-chain-decisions-march-april-scss-1")]),
+    ("2017", "Collier, B., &amp; Lang, M. B. Driving Healthcare Supply Chain Decisions Using Cognitive Analytics. "
+             "<em>Supply Chain Strategies &amp; Solutions</em>, November/December 2017, p. 13. Print issue.",
+     []),
+])}""")
+    write(
+        "research/index.html",
+        page(
+            "../",
+            "research",
+            "Research · Ben Collier",
+            "Ben Collier's research: an AI-in-education randomized trial, leadership and gender in Wikipedia, "
+            "reputation in peer-to-peer lending, and healthcare supply chain analytics, with links to every paper.",
+            "research/",
+            body,
+        ),
+    )
+
+
 def build_talks():
     body = page_head("Talks", "Talks", "Talks and workshops on building AI courses, teaching with AI, and putting analytics to work.")
     body += sec(2, "talk-agents", "October 29, 2026 &middot; Tepperspectives &middot; Tepper School of Business",
@@ -3390,7 +3498,7 @@ def build_404():
 
 def site_paths():
     """Every canonical URL path on the site, in navigation order."""
-    paths = ["", "consult/", "book/", "advising/", "courses/", "projects/", "evaluations/", "evaluations-a/", "evaluations-b/", "talks/", "cv/", "news/", "contact/", "travel/", "reels/", "strengths/", "connections/", "privacy/", "terms/", "sms/"]
+    paths = ["", "consult/", "book/", "advising/", "research/", "courses/", "projects/", "evaluations/", "evaluations-a/", "evaluations-b/", "talks/", "cv/", "news/", "contact/", "travel/", "reels/", "strengths/", "connections/", "privacy/", "terms/", "sms/"]
     paths += [f"courses/{c['slug']}/" for c in ALL_COURSES]
     paths.append("search/")
     return paths
@@ -3482,6 +3590,7 @@ def main():
     build_book()
     build_advising()
     build_news()
+    build_research()
     build_talks()
     build_contact()
     build_policies()
