@@ -2574,7 +2574,7 @@ def build_research():
                      "What I have studied: how leaders emerge in online communities with no formal hierarchy, "
                      "why so few women edit Wikipedia, how reputation works in peer-to-peer lending, analytics for "
                      "healthcare supply chains, and now whether AI built by instructors helps students learn.")
-    body += sec(1, "res-ai-rct", "Under review at <em>Nature</em> &middot; preprint, November 2026",
+    body += sec(1, "res-ai-rct", "Preprint, November 2026",
                 "AI designed by instructors, tested in a randomized trial", f"""    <div class="prose">
       <p>Recent studies found that students given a generic chatbot, or an AI tool designed centrally, learned less. This trial asked a different question: what happens when instructors design the AI for their own courses? It is a pre-registered randomized controlled trial with about 7,200 students at 19 universities over three semesters. The instructor-designed tools improved learning, measured by proctored, in-person exams that AI could not help with. Engagement, measured by course activity, and satisfaction, measured by course evaluations, did not change.</p>
       <p>I am one of the faculty who took part in the trial and a coauthor on the paper.</p>
@@ -2582,7 +2582,7 @@ def build_research():
 {paper_list([
     ("2026", "Li, J., Bray, R., Martin, S., Van den Steen, N., Wu, A., and 47 coauthors, including Collier, B. "
              "Instructor-designed AI improves learning in a randomized trial across 19 universities. "
-             "<em>Under review at Nature.</em> arXiv:2611.19099.",
+             "Preprint, November 2026. arXiv:2611.19099.",
      [("Preprint on arXiv", "https://arxiv.org/abs/2611.19099"), ("PDF", "https://arxiv.org/pdf/2611.19099")]),
 ])}""")
     body += sec(2, "res-wikipedia-gender", "2012 and 2016 &middot; with Julia Bear",
