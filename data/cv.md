@@ -1,8 +1,7 @@
 # Ben Collier
 
 Assistant Teaching Professor of Business Analytics  
-Tepper School of Business, Carnegie Mellon University  
-Also teaches selected courses at Heinz College  
+Tepper School of Business, Carnegie Mellon University
 
 Tepper Quad, Office 5135 · 4765 Forbes Avenue · Pittsburgh, PA 15213  
 [bcollier@cmu.edu](mailto:bcollier@cmu.edu) · ben@collier.phd  
